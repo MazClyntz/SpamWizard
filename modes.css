@@ -1,0 +1,215 @@
+/* ── UI MODE STYLES ───────────────────────────────────────────────── */
+/* Each mode overrides .mode-card, .mode-btn, .mode-input              */
+
+/* ── MATERIAL YOU ───────────────────────────────────────────────── */
+.mode-material .mode-card {
+  background: var(--surface);
+  border-radius: 16px;
+  border: none;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.18);
+  transition: box-shadow var(--transition), transform var(--transition);
+}
+.mode-material .mode-card:hover {
+  box-shadow: 0 4px 18px rgba(var(--accent-rgb), 0.18);
+  transform: translateY(-1px);
+}
+.mode-material .mode-btn {
+  background: var(--accent);
+  color: var(--bg);
+  border: none;
+  border-radius: 16px;
+  font-weight: 900;
+  letter-spacing: 3px;
+  box-shadow: 0 4px 16px rgba(var(--accent-rgb), 0.35);
+  transition: opacity var(--transition), box-shadow var(--transition);
+}
+.mode-material .mode-btn:hover {
+  opacity: 0.88;
+  box-shadow: 0 6px 24px rgba(var(--accent-rgb), 0.45);
+}
+.mode-material .mode-input {
+  background: var(--surface);
+  border: 2px solid var(--border);
+  border-radius: 12px;
+  color: var(--text-primary);
+  transition: border-color var(--transition);
+}
+.mode-material .mode-input:focus {
+  border-color: var(--accent);
+  outline: none;
+}
+.mode-material .pill-btn {
+  background: var(--surface);
+  border: none;
+  border-radius: 20px;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.15);
+}
+
+/* ── LIQUID GLASS ─────────────────────────────────────────────────── */
+.mode-glass .mode-card {
+  background: rgba(255,255,255,0.10);
+  backdrop-filter: blur(20px) saturate(1.5);
+  -webkit-backdrop-filter: blur(20px) saturate(1.5);
+  border-radius: 20px;
+  border: 1px solid rgba(255,255,255,0.28);
+  box-shadow: 0 4px 24px rgba(0,0,0,0.18),
+              inset 0 1px 0 rgba(255,255,255,0.25);
+  transition: background var(--transition), box-shadow var(--transition);
+}
+.mode-glass .mode-card:hover {
+  background: rgba(255,255,255,0.16);
+  box-shadow: 0 8px 32px rgba(var(--accent-rgb),0.20),
+              inset 0 1px 0 rgba(255,255,255,0.30);
+}
+.mode-glass .mode-btn {
+  background: linear-gradient(
+    135deg,
+    rgba(var(--accent-rgb),0.80),
+    rgba(var(--accent-rgb),0.50)
+  );
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255,255,255,0.35);
+  border-radius: 28px;
+  color: #fff;
+  font-weight: 900;
+  letter-spacing: 3px;
+  box-shadow: 0 6px 24px rgba(var(--accent-rgb),0.35),
+              inset 0 1px 0 rgba(255,255,255,0.30);
+  text-shadow: 0 0 12px rgba(var(--accent-rgb),0.7);
+  transition: box-shadow var(--transition);
+}
+.mode-glass .mode-btn:hover {
+  box-shadow: 0 10px 36px rgba(var(--accent-rgb),0.50),
+              inset 0 1px 0 rgba(255,255,255,0.40);
+}
+.mode-glass .mode-input {
+  background: rgba(255,255,255,0.08);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255,255,255,0.25);
+  border-radius: 14px;
+  color: var(--text-primary);
+  transition: border-color var(--transition), background var(--transition);
+}
+.mode-glass .mode-input:focus {
+  background: rgba(255,255,255,0.14);
+  border-color: rgba(var(--accent-rgb),0.7);
+  outline: none;
+}
+.mode-glass .pill-btn {
+  background: rgba(255,255,255,0.10);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255,255,255,0.22);
+  border-radius: 20px;
+}
+
+/* ── FRUTIGER AERO ────────────────────────────────────────────────── */
+.mode-aero .mode-card {
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--surface) 82%, white 18%) 0%,
+    var(--surface) 50%,
+    color-mix(in srgb, var(--surface) 88%, black 12%) 100%
+  );
+  border-radius: 14px;
+  border: 1px solid rgba(255,255,255,0.55);
+  box-shadow:
+    0 3px 10px rgba(0,0,0,0.22),
+    inset 0 1px 0 rgba(255,255,255,0.65);
+  position: relative;
+  overflow: hidden;
+  transition: box-shadow var(--transition);
+}
+/* Gloss highlight pseudo-element */
+.mode-aero .mode-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 48%;
+  background: linear-gradient(
+    180deg,
+    rgba(255,255,255,0.52) 0%,
+    rgba(255,255,255,0.04) 100%
+  );
+  border-radius: 14px 14px 0 0;
+  pointer-events: none;
+}
+.mode-aero .mode-card:hover {
+  box-shadow:
+    0 6px 20px rgba(0,0,0,0.28),
+    inset 0 1px 0 rgba(255,255,255,0.70);
+}
+.mode-aero .mode-btn {
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--accent) 70%, white 30%) 0%,
+    var(--accent) 50%,
+    color-mix(in srgb, var(--accent) 80%, black 20%) 100%
+  );
+  border: 1.5px solid rgba(255,255,255,0.55);
+  border-radius: 28px;
+  color: #fff;
+  font-weight: 900;
+  letter-spacing: 3px;
+  text-shadow: 0 1px 3px rgba(0,0,0,0.3);
+  box-shadow:
+    0 4px 14px rgba(var(--accent-rgb),0.40),
+    inset 0 1px 0 rgba(255,255,255,0.55);
+  position: relative;
+  overflow: hidden;
+  transition: box-shadow var(--transition);
+}
+.mode-aero .mode-btn::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 46%;
+  background: linear-gradient(
+    180deg,
+    rgba(255,255,255,0.58) 0%,
+    rgba(255,255,255,0.02) 100%
+  );
+  border-radius: 28px 28px 0 0;
+  pointer-events: none;
+}
+.mode-aero .mode-btn:hover {
+  box-shadow:
+    0 7px 22px rgba(var(--accent-rgb),0.55),
+    inset 0 1px 0 rgba(255,255,255,0.65);
+}
+.mode-aero .mode-input {
+  background: linear-gradient(180deg, #fff 0%, color-mix(in srgb, var(--surface) 90%, white 10%) 100%);
+  border: 1px solid rgba(255,255,255,0.6);
+  border-radius: 10px;
+  color: var(--text-primary);
+  box-shadow: inset 0 2px 4px rgba(0,0,0,0.10);
+  transition: border-color var(--transition);
+}
+.mode-aero .mode-input:focus {
+  border-color: var(--accent);
+  outline: none;
+}
+.mode-aero .pill-btn {
+  background: linear-gradient(180deg,
+    rgba(255,255,255,0.80) 0%,
+    rgba(255,255,255,0.45) 100%
+  );
+  border: 1px solid rgba(255,255,255,0.55);
+  border-radius: 20px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.15), inset 0 1px 0 rgba(255,255,255,0.7);
+}
+
+/* ── AERO POWER BUTTON ACTIVE STATE ─── */
+.mode-aero .power-btn.active {
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--accent) 70%, white 30%) 0%,
+    var(--accent) 55%,
+    color-mix(in srgb, var(--accent) 80%, black 20%) 100%
+  ) !important;
+  border-color: rgba(255,255,255,0.55) !important;
+  box-shadow: 0 3px 10px rgba(var(--accent-rgb),0.4),
+              inset 0 1px 0 rgba(255,255,255,0.55) !important;
+}

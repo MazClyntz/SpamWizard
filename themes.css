@@ -1,0 +1,73 @@
+/* ── THEME CSS VARIABLES ──────────────────────────────────────────── */
+
+:root {
+  --transition: 0.2s ease;
+}
+
+/* DARK (default) */
+.theme-dark {
+  --bg:           #0A0A0A;
+  --surface:      #141414;
+  --border:       #333333;
+  --accent:       #FF3C00;
+  --accent-warm:  #FF8800;
+  --accent-rgb:   255,60,0;
+  --text-primary: #FFFFFF;
+  --text-secondary:#AAAAAA;
+  --text-muted:   #555555;
+  --success-bg:   #001A00;
+  --error-bg:     #2A0800;
+  --success-text: #44FF88;
+  --error-text:   #FF6644;
+}
+
+/* LIGHT */
+.theme-light {
+  --bg:           #F5F4F0;
+  --surface:      #FFFFFF;
+  --border:       #CCCCCC;
+  --accent:       #D63000;
+  --accent-warm:  #E07000;
+  --accent-rgb:   214,48,0;
+  --text-primary: #1A1A1A;
+  --text-secondary:#555555;
+  --text-muted:   #AAAAAA;
+  --success-bg:   #E6F9EE;
+  --error-bg:     #FFEEEE;
+  --success-text: #1A7A40;
+  --error-text:   #AA2200;
+}
+
+/* SYNTHWAVE */
+.theme-synthwave {
+  --bg:           #0D0221;
+  --surface:      #160535;
+  --border:       #6B00CC;
+  --accent:       #FF00FF;
+  --accent-warm:  #00FFFF;
+  --accent-rgb:   255,0,255;
+  --text-primary: #FFEEFF;
+  --text-secondary:#CC88FF;
+  --text-muted:   #663388;
+  --success-bg:   #001133;
+  --error-bg:     #220011;
+  --success-text: #00FFCC;
+  --error-text:   #FF4488;
+}
+
+/* TERMINAL */
+.theme-terminal {
+  --bg:           #000000;
+  --surface:      #0A0A0A;
+  --border:       #00AA00;
+  --accent:       #00FF00;
+  --accent-warm:  #00CC44;
+  --accent-rgb:   0,255,0;
+  --text-primary: #00FF00;
+  --text-secondary:#00AA00;
+  --text-muted:   #005500;
+  --success-bg:   #001100;
+  --error-bg:     #110000;
+  --success-text: #00FF44;
+  --error-text:   #FF3300;
+}

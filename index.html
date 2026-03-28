@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Extratone Maker</title>
+  <link rel="stylesheet" href="css/themes.css">
+  <link rel="stylesheet" href="css/modes.css">
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body class="theme-dark mode-aero" id="app-body">
+
+  <!-- Aero sky background layer (only visible in aero mode) -->
+  <canvas id="aero-bg" aria-hidden="true"></canvas>
+  <!-- Glass radial glow layer (only visible in glass mode) -->
+  <div id="glass-bg" aria-hidden="true"></div>
+
+  <div id="app">
+
+    <!-- ── HEADER ─────────────────────────────────────── -->
+    <header id="app-header">
+      <div class="header-left">
+        <div class="accent-bar"></div>
+        <div class="title-block">
+          <span class="title-top">EXTRATONE</span>
+          <span class="title-bottom">MAKER</span>
+        </div>
+      </div>
+      <div class="header-right">
+        <button class="pill-btn" id="theme-btn" aria-label="Open theme picker">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.22 4.22l2.12 2.12M17.66 17.66l2.12 2.12M2 12h3M19 12h3M4.22 19.78l2.12-2.12M17.66 6.34l2.12-2.12"/></svg>
+          <span id="theme-label">Dark</span>
+        </button>
+        <div class="multiplier-display" id="multiplier-display">2×</div>
+      </div>
+    </header>
+
+    <!-- ── MAIN CONTENT ───────────────────────────────── -->
+    <main id="main-content">
+
+      <!-- 01 IMPORT -->
+      <section class="section">
+        <div class="section-label">01 — IMPORT</div>
+        <div class="mode-card import-card" id="import-card" tabindex="0" role="button" aria-label="Import audio file">
+          <svg class="import-icon" id="import-icon" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+          <span id="import-label">TAP TO IMPORT AUDIO FILE</span>
+        </div>
+        <input type="file" id="file-input" accept="audio/*" style="display:none" aria-hidden="true">
+      </section>
+
+      <!-- WAVEFORM (hidden until file loaded) -->
+      <section class="section" id="waveform-section" hidden>
+        <canvas id="waveform-canvas" height="60" aria-label="Waveform preview"></canvas>
+      </section>
+
+      <!-- 02 TIMING -->
+      <section class="section">
+        <div class="section-label">02 — TIMING</div>
+        <div class="timing-row">
+          <div class="input-group">
+            <label class="input-label" for="bpm-input">BPM</label>
+            <input class="mode-input" type="number" id="bpm-input" value="140" min="1" step="0.1" aria-label="BPM">
+          </div>
+          <div class="input-group">
+            <label class="input-label" for="beats-input">BEATS</label>
+            <input class="mode-input" type="number" id="beats-input" value="4" min="1" step="1" aria-label="Beats">
+          </div>
+        </div>
+        <!-- Duration info pills -->
+        <div class="info-pills" id="info-pills">
+          <div class="info-pill">
+            <span class="pill-label">ORIGINAL</span>
+            <span class="pill-value" id="pill-original">—</span>
+          </div>
+          <div class="info-pill">
+            <span class="pill-label">SAMPLE</span>
+            <span class="pill-value" id="pill-sample">—</span>
+          </div>
+          <div class="info-pill">
+            <span class="pill-label">LOOP</span>
+            <span class="pill-value" id="pill-loop">—</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- 03 SPEED -->
+      <section class="section">
+        <div class="section-label">03 — SPEED MULTIPLIER (2^n)</div>
+        <div class="power-selector" id="power-selector" role="group" aria-label="Speed multiplier">
+          <!-- Filled by JS -->
+        </div>
+      </section>
+
+      <!-- 04 GENERATE -->
+      <section class="section">
+        <button class="mode-btn generate-btn" id="generate-btn" aria-live="polite">
+          GENERATE SAMPLES
+        </button>
+      </section>
+
+      <!-- STATUS -->
+      <section class="section" id="status-section" hidden>
+        <div class="status-box" id="status-box"></div>
+      </section>
+
+      <!-- LIVE BPM DISPLAY (during processing) -->
+      <section class="section" id="live-bpm-section" hidden>
+        <div class="live-bpm-box mode-card">
+          <div class="section-label">CURRENT BPM</div>
+          <div class="live-bpm-value" id="live-bpm-value">—</div>
+          <div class="progress-bar-track" id="progress-track">
+            <div class="progress-bar-fill" id="progress-fill"></div>
+          </div>
+          <div class="live-bpm-sub" id="live-bpm-sub"></div>
+        </div>
+      </section>
+
+      <!-- 04 RESULT BPM (after processing) -->
+      <section class="section" id="result-section" hidden>
+        <div class="section-label">04 — RESULT BPM</div>
+        <div class="result-bpm-box mode-card">
+          <div class="result-bpm-label">RESULT BPM</div>
+          <div class="result-bpm-row">
+            <div class="result-bpm-value" id="result-bpm-value"></div>
+            <button class="copy-btn" id="copy-btn" aria-label="Copy BPM to clipboard">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+              COPY
+            </button>
+          </div>
+          <div class="result-bpm-filename" id="result-bpm-filename"></div>
+        </div>
+      </section>
+
+      <!-- 05 EXPORT (after processing) -->
+      <section class="section" id="export-section" hidden>
+        <div class="section-label">05 — EXPORT</div>
+        <div class="export-row">
+          <button class="export-btn mode-card" id="dl-sample-btn">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+            <div>
+              <div class="export-btn-label">SAMPLE</div>
+              <div class="export-btn-sub">sped-up single shot</div>
+            </div>
+          </button>
+          <button class="export-btn mode-card" id="dl-loop-btn">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 014-4h14M7 23l-4-4 4-4"/><path d="M21 13v2a4 4 0 01-4 4H3"/></svg>
+            <div>
+              <div class="export-btn-label">LOOP</div>
+              <div class="export-btn-sub">full duration loop</div>
+            </div>
+          </button>
+        </div>
+        <div class="export-row" style="margin-top:10px">
+          <button class="export-btn mode-card" id="preview-btn">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+            <div>
+              <div class="export-btn-label">PREVIEW</div>
+              <div class="export-btn-sub">play loop</div>
+            </div>
+          </button>
+          <button class="export-btn mode-card" id="stop-btn">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/></svg>
+            <div>
+              <div class="export-btn-label">STOP</div>
+              <div class="export-btn-sub">stop preview</div>
+            </div>
+          </button>
+        </div>
+      </section>
+
+      <div style="height:48px"></div>
+    </main>
+  </div>
+
+  <!-- ── THEME PICKER MODAL ─────────────────────────── -->
+  <div id="theme-modal" class="modal-overlay" hidden aria-modal="true" role="dialog" aria-label="Theme picker">
+    <div class="modal-sheet mode-card">
+      <div class="modal-handle"></div>
+
+      <!-- UI Mode selector -->
+      <div class="modal-section-label">UI MODE</div>
+      <div class="ui-mode-row" id="ui-mode-row">
+        <button class="ui-mode-btn active" data-mode="material" aria-pressed="false">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg>
+          Material
+        </button>
+        <button class="ui-mode-btn" data-mode="glass" aria-pressed="false">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 2a10 10 0 0110 10" opacity=".4"/></svg>
+          Glass
+        </button>
+        <button class="ui-mode-btn" data-mode="aero" aria-pressed="false">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
+          Aero
+        </button>
+      </div>
+
+      <div class="modal-divider"></div>
+
+      <!-- Color theme selector -->
+      <div class="modal-section-label">COLOR THEME</div>
+      <div class="theme-list" id="theme-list">
+        <!-- Filled by JS -->
+      </div>
+
+      <button class="mode-btn custom-theme-btn" id="new-custom-btn">+ CREATE CUSTOM THEME</button>
+    </div>
+  </div>
+
+  <!-- ── CUSTOM THEME EDITOR MODAL ─────────────────── -->
+  <div id="editor-modal" class="modal-overlay" hidden aria-modal="true" role="dialog" aria-label="Custom theme editor">
+    <div class="modal-sheet mode-card editor-sheet">
+      <div class="modal-handle"></div>
+      <div class="editor-header">
+        <button class="back-btn" id="editor-back-btn" aria-label="Back">←</button>
+        <span class="editor-title">CUSTOM THEME</span>
+        <button class="save-btn mode-btn" id="editor-save-btn">SAVE</button>
+      </div>
+
+      <!-- Live preview -->
+      <div class="editor-preview" id="editor-preview">
+        <div class="preview-header-bar">
+          <div class="preview-accent-bar"></div>
+          <span class="preview-title">EXTRATONE MAKER</span>
+          <span class="preview-multiplier">512×</span>
+        </div>
+        <div class="preview-import-row">
+          <span class="preview-import-text">sample.wav</span>
+        </div>
+        <div class="preview-btn-row">GENERATE SAMPLES</div>
+        <div class="preview-status-row">Done! Files saved.</div>
+      </div>
+
+      <div class="input-group" style="margin-bottom:16px">
+        <label class="input-label" for="theme-name-input">NAME</label>
+        <input class="mode-input" type="text" id="theme-name-input" value="My Theme">
+      </div>
+
+      <div class="modal-section-label">COLORS</div>
+      <div class="color-fields" id="color-fields">
+        <!-- Filled by JS -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="js/themes.js"></script>
+  <script src="js/state.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
